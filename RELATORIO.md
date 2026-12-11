@@ -1,8 +1,10 @@
 # Relatório Técnico — Testes de Incerteza em Sistemas com Inteligência Artificial
 
-**Disciplina:** Qualidade e Teste de Software
-**Professor:** Prof. MSc. Hugo Menezes Barra
-**Data:** 10/12/2026
+**Aluno:** Pedro Carvalho  
+**Disciplina:** Qualidade e Teste de Software  
+**Professor:** Prof. MSc. Hugo Menezes Barra  
+**Data:** 10/12/2026  
+**Repositório:** https://github.com/PedroCarvalh0/trabalho-IA
 
 ---
 
