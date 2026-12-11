@@ -1,0 +1,11 @@
+Treinando v1 Inicial (ReLU) ...
+Treinando v2 Apostila (tanh+L2 forte) ...
+Treinando v3 Aprimorada (âncoras filtradas) ...
+
+============================================================================================
+Versão                               Acurácia     ECE   Brier  Abst.IN  Abst.OOD  Conf.OOD
+v1 Inicial (ReLU)                       0.995   0.012   0.011     2.3%      8.0%     0.973
+v2 Apostila (tanh+L2 forte)             0.947   0.067   0.089    21.5%     99.3%     0.563
+v3 Aprimorada (âncoras filtradas)       0.995   0.027   0.015     4.5%     99.7%     0.591
+
+Artefatos salvos em S:\programação\SENAI\QA\Trabalho_IA\resultados

@@ -1,0 +1,92 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- S:\programação\SENAI\QA\Trabalho_IA\.venv\Scripts\python.exe
+rootdir: S:\programação\SENAI\QA\Trabalho_IA
+collecting ... collected 18 items
+
+test_incerteza.py::test_baixa_incerteza_em_dados_conhecidos FAILED       [  5%]
+test_incerteza.py::test_alta_incerteza_e_abstencao_em_dados_ood PASSED   [ 11%]
+test_incerteza.py::test_consistencia_incerteza_epistemica FAILED         [ 16%]
+versao_aprimorada/test_incerteza_v3.py::test_baixa_incerteza_em_dados_conhecidos PASSED [ 22%]
+versao_aprimorada/test_incerteza_v3.py::test_alta_incerteza_e_abstencao_em_dados_ood PASSED [ 27%]
+versao_aprimorada/test_incerteza_v3.py::test_consistencia_incerteza_epistemica PASSED [ 33%]
+versao_aprimorada/test_incerteza_v3.py::test_cenarios_da_simulacao PASSED [ 38%]
+versao_aprimorada/test_incerteza_v3.py::test_acuracia_em_dados_novos PASSED [ 44%]
+versao_aprimorada/test_incerteza_v3.py::test_calibracao_ece_e_brier PASSED [ 50%]
+versao_aprimorada/test_incerteza_v3.py::test_taxa_de_abstencao_ood_e_in_distribution PASSED [ 55%]
+versao_aprimorada/test_incerteza_v3.py::test_informacao_mutua_bald_maior_fora_da_distribuicao PASSED [ 61%]
+versao_aprimorada/test_incerteza_v3.py::test_predicao_seletiva_reduz_risco PASSED [ 66%]
+versao_aprimorada/test_incerteza_v3.py::test_robustez_a_semente[1] PASSED [ 72%]
+versao_aprimorada/test_incerteza_v3.py::test_robustez_a_semente[2] PASSED [ 77%]
+versao_aprimorada/test_incerteza_v3.py::test_robustez_a_semente[3] PASSED [ 83%]
+versao_inicial/test_incerteza_v1.py::test_baixa_incerteza_em_dados_conhecidos PASSED [ 88%]
+versao_inicial/test_incerteza_v1.py::test_alta_incerteza_e_abstencao_em_dados_ood FAILED [ 94%]
+versao_inicial/test_incerteza_v1.py::test_consistencia_incerteza_epistemica FAILED [100%]
+
+================================== FAILURES ===================================
+__________________ test_baixa_incerteza_em_dados_conhecidos ___________________
+
+trained_system = <model_ensemble.UncertaintyClassifier object at 0x0000018CFF7B7770>
+
+    def test_baixa_incerteza_em_dados_conhecidos(trained_system):
+        """Garante que o sistema confia em casos claramente dentro do padrão."""
+        amostra_segura = np.array([[0.0, 0.0], [1.0, 0.5]])
+        res = trained_system.predict_with_uncertainty(amostra_segura)
+    
+>       assert np.all(res["entropy"] < 0.25), "Entropia alta demais para dados conhecidos!"
+E       AssertionError: Entropia alta demais para dados conhecidos!
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x0000018CDE765C70>(array([0.44822216, 0.47630428]) < 0.25)
+E        +    where <function all at 0x0000018CDE765C70> = np.all
+
+test_incerteza.py:21: AssertionError
+___________________ test_consistencia_incerteza_epistemica ____________________
+
+trained_system = <model_ensemble.UncertaintyClassifier object at 0x0000018CFF7B7770>
+
+    def test_consistencia_incerteza_epistemica(trained_system):
+        """A divergência entre modelos deve ser maior para dados OOD do que conhecidos."""
+        in_dist = np.array([[0.2, 0.1]])
+        out_dist = np.array([[15.0, -15.0]])
+    
+        epistemic_in = trained_system.predict_with_uncertainty(in_dist)["epistemic_uncertainty"][0]
+        epistemic_out = trained_system.predict_with_uncertainty(out_dist)["epistemic_uncertainty"][0]
+    
+>       assert epistemic_out > epistemic_in, "Incerteza epistêmica não aumentou fora da distribuição."
+E       AssertionError: Incerteza epistêmica não aumentou fora da distribuição.
+E       assert np.float64(0.0036386426982212543) > np.float64(0.022871344237489082)
+
+test_incerteza.py:41: AssertionError
+________________ test_alta_incerteza_e_abstencao_em_dados_ood _________________
+
+trained_system = <model_ensemble_v1.UncertaintyClassifierV1 object at 0x0000018CFF92C6E0>
+
+    def test_alta_incerteza_e_abstencao_em_dados_ood(trained_system):
+        amostras_anomalia = np.array([[10.0, 10.0], [-8.0, 12.0]])
+        res = trained_system.predict_with_uncertainty(amostras_anomalia)
+>       assert np.all(res["abstain"]), "FALHA DE SEGURANÇA: Resposta automática para dado anômalo!"
+E       AssertionError: FALHA DE SEGURANÇA: Resposta automática para dado anômalo!
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x0000018CDE765C70>(array([False, False]))
+E        +    where <function all at 0x0000018CDE765C70> = np.all
+
+versao_inicial\test_incerteza_v1.py:32: AssertionError
+___________________ test_consistencia_incerteza_epistemica ____________________
+
+trained_system = <model_ensemble_v1.UncertaintyClassifierV1 object at 0x0000018CFF92C6E0>
+
+    def test_consistencia_incerteza_epistemica(trained_system):
+        in_dist = np.array([[0.2, 0.1]])
+        out_dist = np.array([[15.0, -15.0]])
+        epistemic_in = trained_system.predict_with_uncertainty(in_dist)["epistemic_uncertainty"][0]
+        epistemic_out = trained_system.predict_with_uncertainty(out_dist)["epistemic_uncertainty"][0]
+>       assert epistemic_out > epistemic_in, "Incerteza epistêmica não aumentou fora da distribuição."
+E       AssertionError: Incerteza epistêmica não aumentou fora da distribuição.
+E       assert np.float64(0.0) > np.float64(3.2621070556747096e-07)
+
+versao_inicial\test_incerteza_v1.py:40: AssertionError
+=========================== short test summary info ===========================
+FAILED test_incerteza.py::test_baixa_incerteza_em_dados_conhecidos - Assertio...
+FAILED test_incerteza.py::test_consistencia_incerteza_epistemica - AssertionE...
+FAILED versao_inicial/test_incerteza_v1.py::test_alta_incerteza_e_abstencao_em_dados_ood
+FAILED versao_inicial/test_incerteza_v1.py::test_consistencia_incerteza_epistemica
+======================== 4 failed, 14 passed in 54.72s ========================

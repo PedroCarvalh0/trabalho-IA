@@ -1,0 +1,18 @@
+====================================================================
+SIMULAÇÃO DE MONITORAMENTO DE INCERTEZA EM PRODUÇÃO
+====================================================================
+
+Cenário: Cliente Padrão (Conhecido)
+ -> Probabilidades [Classe 0, Classe 1]: [0.31, 0.69]
+ -> Entropia Total: 0.6158 | Divergência Epistêmica: 0.0396
+ -> Ação do Sistema: ENVIAR PARA REVISÃO HUMANA
+
+Cenário: Cliente Fronteira (Ambíguo)
+ -> Probabilidades [Classe 0, Classe 1]: [0.52, 0.48]
+ -> Entropia Total: 0.6927 | Divergência Epistêmica: 0.0004
+ -> Ação do Sistema: ENVIAR PARA REVISÃO HUMANA
+
+Cenário: Cliente Anômalo (Fora do Padrão/OOD)
+ -> Probabilidades [Classe 0, Classe 1]: [0.50, 0.50]
+ -> Entropia Total: 0.6931 | Divergência Epistêmica: 0.0142
+ -> Ação do Sistema: ENVIAR PARA REVISÃO HUMANA
